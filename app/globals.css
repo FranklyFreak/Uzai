@@ -1,0 +1,319 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated color tokens for LocalHive black and yellow theme */
+  --background: oklch(0.145 0 0); /* Black background */
+  --foreground: oklch(0.985 0 0); /* White text */
+  --card: oklch(0.205 0 0); /* Dark gray cards */
+  --card-foreground: oklch(0.985 0 0); /* White text on cards */
+  --popover: oklch(0.205 0 0); /* Dark popover background */
+  --popover-foreground: oklch(0.985 0 0); /* White popover text */
+  --primary: oklch(0.145 0 0); /* Black primary */
+  --primary-foreground: oklch(0.985 0 0); /* White on primary */
+  --secondary: oklch(0.708 0 0); /* Light gray secondary */
+  --secondary-foreground: oklch(0.145 0 0); /* Black on secondary */
+  --muted: oklch(0.85 0.15 85); /* Bright yellow muted */
+  --muted-foreground: oklch(0.708 0 0); /* Light gray text instead of black */
+  --accent: oklch(0.85 0.15 85); /* Bright yellow accent */
+  --accent-foreground: oklch(0.145 0 0); /* Black on yellow */
+  --destructive: oklch(0.577 0.245 27.325); /* Red for errors */
+  --destructive-foreground: oklch(0.985 0 0); /* White on red */
+  --border: oklch(0.708 0 0); /* Light gray borders */
+  --input: oklch(0.205 0 0); /* Dark input background */
+  --ring: oklch(0.85 0.15 85); /* Yellow focus ring */
+  --chart-1: oklch(0.85 0.15 85); /* Yellow chart color */
+  --chart-2: oklch(0.708 0 0); /* Gray chart color */
+  --chart-3: oklch(0.985 0 0); /* White chart color */
+  --chart-4: oklch(0.145 0 0); /* Black chart color */
+  --chart-5: oklch(0.577 0.245 27.325); /* Red chart color */
+  --radius: 0.5rem; /* Rounded corners */
+  --sidebar: oklch(0.205 0 0); /* Dark sidebar */
+  --sidebar-foreground: oklch(0.985 0 0); /* White sidebar text */
+  --sidebar-primary: oklch(0.145 0 0); /* Black sidebar primary */
+  --sidebar-primary-foreground: oklch(0.85 0.15 85); /* Yellow sidebar highlight */
+  --sidebar-accent: oklch(0.85 0.15 85); /* Yellow sidebar accent */
+  --sidebar-accent-foreground: oklch(0.145 0 0); /* Black on yellow */
+  --sidebar-border: oklch(0.708 0 0); /* Gray sidebar borders */
+  --sidebar-ring: oklch(0.85 0.15 85); /* Yellow sidebar focus */
+}
+
+.dark {
+  /* Dark mode uses same colors since LocalHive is primarily dark themed */
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.145 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.85 0.15 85);
+  --muted-foreground: oklch(0.708 0 0); /* Light gray text instead of black */
+  --accent: oklch(0.85 0.15 85);
+  --accent-foreground: oklch(0.145 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.85 0.15 85);
+  --chart-1: oklch(0.85 0.15 85);
+  --chart-2: oklch(0.708 0 0);
+  --chart-3: oklch(0.985 0 0);
+  --chart-4: oklch(0.145 0 0);
+  --chart-5: oklch(0.577 0.245 27.325);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.145 0 0);
+  --sidebar-primary-foreground: oklch(0.85 0.15 85);
+  --sidebar-accent: oklch(0.85 0.15 85);
+  --sidebar-accent-foreground: oklch(0.145 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.85 0.15 85);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Adding golden shimmer and glow animations for yellow elements */
+@keyframes golden-shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes golden-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 5px oklch(0.85 0.15 85), 0 0 10px oklch(0.85 0.15 85), 0 0 15px oklch(0.85 0.15 85);
+  }
+  50% {
+    box-shadow: 0 0 10px oklch(0.85 0.15 85), 0 0 20px oklch(0.85 0.15 85), 0 0 30px oklch(0.85 0.15 85);
+  }
+}
+
+.golden-shimmer {
+  background: linear-gradient(90deg, oklch(0.85 0.15 85) 0%, oklch(0.95 0.2 85) 50%, oklch(0.85 0.15 85) 100%);
+  background-size: 200% 100%;
+  animation: golden-shimmer 2s ease-in-out infinite;
+  position: relative;
+  overflow: hidden;
+}
+
+.golden-shimmer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: golden-shimmer 2s ease-in-out infinite;
+}
+
+.golden-glow {
+  animation: golden-glow 2s ease-in-out infinite;
+}
+
+/* Custom checkbox styling for better visibility on dark background */
+.custom-checkbox {
+  width: 20px;
+  height: 20px;
+  border: 2px solid oklch(0.708 0 0);
+  border-radius: 4px;
+  background: oklch(0.205 0 0);
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.custom-checkbox:hover {
+  border-color: oklch(0.85 0.15 85);
+  box-shadow: 0 0 5px oklch(0.85 0.15 85);
+}
+
+.custom-checkbox.checked {
+  background: oklch(0.85 0.15 85);
+  border-color: oklch(0.85 0.15 85);
+  animation: golden-glow 1s ease-in-out;
+}
+
+.custom-checkbox.checked::after {
+  content: "✓";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: oklch(0.145 0 0);
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.checkbox-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.checkbox-container:hover .custom-checkbox {
+  border-color: oklch(0.85 0.15 85);
+}
+
+/* Yandex-style gradient backgrounds and elements */
+.yandex-gradient {
+  background: linear-gradient(135deg, #ff6b35 0%, #f7931e 50%, #ffd23f 100%);
+}
+
+.yandex-category-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin: 0 auto 16px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.yandex-category-icon::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.yandex-category-icon:hover::before {
+  left: 100%;
+}
+
+/* Category-specific colors inspired by Yandex.Services */
+.category-beauty {
+  background: linear-gradient(135deg, #e91e63 0%, #f06292 100%);
+}
+.category-repair {
+  background: linear-gradient(135deg, #ff9800 0%, #ffb74d 100%);
+}
+.category-auto {
+  background: linear-gradient(135deg, #2196f3 0%, #64b5f6 100%);
+}
+.category-transport {
+  background: linear-gradient(135deg, #4caf50 0%, #81c784 100%);
+}
+.category-cleaning {
+  background: linear-gradient(135deg, #00bcd4 0%, #4dd0e1 100%);
+}
+.category-it {
+  background: linear-gradient(135deg, #9c27b0 0%, #ba68c8 100%);
+}
+.category-legal {
+  background: linear-gradient(135deg, #795548 0%, #a1887f 100%);
+}
+.category-tutoring {
+  background: linear-gradient(135deg, #ff5722 0%, #ff8a65 100%);
+}
+.category-photo {
+  background: linear-gradient(135deg, #607d8b 0%, #90a4ae 100%);
+}
+.category-pets {
+  background: linear-gradient(135deg, #8bc34a 0%, #aed581 100%);
+}
+.category-design {
+  background: linear-gradient(135deg, #e91e63 0%, #f48fb1 100%);
+}
+
+/* Enhanced hover effects for cards */
+.service-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 30%, oklch(0.85 0.15 85) 50%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.service-card:hover::before {
+  opacity: 0.1;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* ↓↓↓ Добавлено: перенесённый стиль из layout.tsx ↓↓↓ */
+html {
+  font-family: '__GeistSans_fb8f2c', '__GeistSans_Fallback_fb8f2c';
+  --font-sans: __variable_fb8f2c;
+  --font-mono: __variable_f910ec;
+}

@@ -1,0 +1,83 @@
+interface User {
+  id: number
+  first_name: string
+  last_name: string
+  email: string
+  phone: string
+  password_hash: string
+  role: "client" | "master"
+  category?: string
+  created_at: string
+}
+
+let users: User[] = []
+let nextId = 1
+
+// Хеширование пароля
+function hashPassword(password: string): string {
+  let hash = 0
+  for (let i = 0; i < password.length; i++) {
+    const char = password.charCodeAt(i)
+    hash = (hash << 5) - hash + char
+    hash = hash & hash
+  }
+  return Math.abs(hash).toString(16)
+}
+
+// Проверка пароля
+function verifyPassword(password: string, hash: string): boolean {
+  return hashPassword(password) === hash
+}
+
+// Поиск по email
+export function findUserByEmail(email: string): User | null {
+  return users.find(u => u.email === email) || null
+}
+
+// Создание пользователя
+export function createUser(userData: {
+  firstName: string
+  lastName: string
+  email: string
+  phone: string
+  password: string
+  role: "client" | "master"
+  category?: string
+}): User {
+  const user: User = {
+    id: nextId++,
+    first_name: userData.firstName,
+    last_name: userData.lastName,
+    email: userData.email, // ← без .toLowerCase()
+    phone: userData.phone,
+    password_hash: hashPassword(userData.password),
+    role: userData.role,
+    category: userData.category,
+    created_at: new Date().toISOString(),
+  }
+  users.push(user)
+  return user
+}
+
+// Аутентификация
+export function authenticateUser(email: string, password: string): { user: User; token: string } | null {
+  console.log(`[AUTH] email="${email}", password="${password}"`)
+  console.log(`[AUTH] users in memory:`, users.map(u => ({ email: u.email, hash: u.password_hash })))
+
+  const user = findUserByEmail(email)
+  if (!user) {
+    console.log(`[AUTH] user not found`)
+    return null
+  }
+  if (!verifyPassword(password, user.password_hash)) {
+    console.log(`[AUTH] password mismatch`)
+    return null
+  }
+  console.log(`[AUTH] SUCCESS`)
+  return { user, token: "dummy-token" }
+}
+
+// Проверка токена (заглушка)
+export function validateToken(token: string): User | null {
+  return null
+}
